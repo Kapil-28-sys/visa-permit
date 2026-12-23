@@ -10,14 +10,20 @@ class DatabaseSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
+        $password = env('ADMIN_PASSWORD');
+        if (! is_string($password) || $password === '') {
+            return;
+        }
+
         User::updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@visa-work.test')],
-            ['name' => 'Visa Work Administrator', 'password' => env('ADMIN_PASSWORD', 'VisaWork@2026!'), 'is_admin' => true]
+            ['email' => env('ADMIN_EMAIL', 'admin@aurora-lunaria.example')],
+            [
+                'name' => 'Aurora Guild Administrator',
+                'password' => $password,
+                'is_admin' => true,
+            ]
         );
     }
 }
